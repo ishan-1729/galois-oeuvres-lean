@@ -3136,22 +3136,28 @@ theorem substitutions_onze (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMo
 > En toute rigueur, cette équation n'est pas possible dans les cas plus élevés.
 
 **Lean reading.** "Cette équation" is the lowered equation of degree `p`: for a prime `p > 11`,
-`PSL(2, p)` has no subgroup of index `p` (`AbaissementImpossible`). This is true (Galois's claim,
-proved by Jordan and settled by Dickson's classification of the subgroups of `PSL(2, q)`), but it
-needs that classification, which mathlib lacks; it is stated, not proved. Proved partial results:
-every proper subgroup of `PSL(2, p)` has index at least `p` for `p ≥ 5` (`index_ge`,
-`lettre.pas_moins_que_p`); the subgroups of index `p` exist for `p = 5, 7, 11`
-(`lettre.abaissement_5_7_11`), so the bound 11 cannot be lowered; and in the case Galois treats
-(the stabilizer of a pairing containing the substitutions `k ↦ m² k`, with the partner of `1` a
-square) the index `p` forces `p = 5` (`lettre.cinq_seulement`). Galois's own argument in the
-letter does not treat the other case (`lettre.stabilisateur`).
+`PSL(2, p)` has no subgroup of index `p` (`AbaissementImpossible`). This is proved as
+`GaloisOeuvres.LettreChevalier.abaissement_impossible : AbaissementImpossible`, in
+`LettreChevalierClose.lean` (with `LettreChevalierCloseAux1.lean` to `…Aux3.lean`), by a counting
+argument that does not use Dickson's classification of the subgroups of `PSL(2, q)`. If `H` has
+index `p`, its order `h = (p + 1)(p - 1)/2` is prime to `p` and greater than 60, so no non-central
+element of its preimage `K` in `SL(2, p)` has trace `±2`; the centralizers of these elements then
+partition `K` minus the center, each has index at most 2 in its normalizer, and counting the
+elements of `K` over their conjugacy classes gives an equation in natural numbers that has no
+solution when `h > 60` (`no_class_equation`, `no_subgroup_index_p`); for `p = 5, 7, 11` the order
+`h` is `12, 24, 60`. Related results: every proper subgroup of `PSL(2, p)` has index at least `p`
+for `p ≥ 5` (`index_ge`, `lettre.pas_moins_que_p`); the subgroups of index `p` exist for
+`p = 5, 7, 11` (`lettre.abaissement_5_7_11`), so the bound 11 cannot be lowered; and in the case
+Galois treats (the stabilizer of a pairing containing the substitutions `k ↦ m² k`, with the
+partner of `1` a square) the index `p` forces `p = 5` (`lettre.cinq_seulement`). Galois's own
+argument in the letter does not treat the other case (`lettre.stabilisateur`).
 
-**Status.** stated (open here)
+**Status.** proved
 -/
 
 /-- **Galois's impossibility claim**: for a prime `p > 11`, the modular group `PSL(2, p)` has no
 subgroup of index `p`, so the modular equation of degree `p + 1` cannot be lowered to degree `p`.
-Not proved here (it needs Dickson's classification of the subgroups of `PSL(2, q)`). -/
+Proved in `LettreChevalierClose.lean` (`abaissement_impossible`). -/
 def AbaissementImpossible : Prop :=
   ∀ p : ℕ, ∀ _ : Fact p.Prime, 11 < p →
     ∀ H : Subgroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod p)), H.index ≠ p

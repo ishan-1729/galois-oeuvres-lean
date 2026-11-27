@@ -53,6 +53,7 @@ Each entry is a unit with status `proved (corrected)`. The Lean reading in the u
 | `nombres.racines_egales` | Dividing by `gcd(F, F′)` loses roots of multiplicity divisible by `p` (`x^p − 1`). | The squarefree part has the same roots. |
 | `nombres.libri` | `gcd(F, x^{p−1} − 1)` misses the solution `0`. | The exact set of roots. |
 | `nombres.solutions_ordre_nu` | `gcd(F, x^{p^ν−1} − 1)` gives all orders dividing `ν`, not only order `ν`, and misses `0`. | The exact set of roots. |
+| `nombres.reciproque` | The group of a solvable primitive equation of degree `p^ν` need not consist of substitutions `k ↦ (ak + b)^(p^r)`, outside degrees 9 and 25 as well: for every `p`, `AGL(1, p²) ≀ C₂` in degree `p⁴` is a counterexample, realized as the group of an equation (`not_reciproqueGalois`). | For a suitable labelling of the roots by the imaginaries, the group consists of linear substitutions `k ↦ A k + b` and contains the translations (`reciproque_corrigee`, a necessary condition); the printed claim for `ν = 1`. |
 
 ### Des équations primitives (fragment)
 | Unit | What is wrong | What is proved |
@@ -94,8 +95,6 @@ The 54 `proved (reading)` units are those where Galois's words admit more than o
 
 ## Not formalized
 
-- **`lettre.impossible_au_dela`** (stated, open here): for a prime `p > 11`, `PSL(2, p)` has no subgroup of index `p`. This is true, but it needs Dickson's classification of the subgroups of `PSL(2, q)`. Proved: every proper subgroup has index at least `p`; index `p` occurs for `p = 5, 7, 11`; and in the case Galois treats, index `p` forces `p = 5`.
-- **`nombres.reciproque`** (stated, open here): Galois's claim that a solvable primitive equation of degree `p^ν` has its group in `AΓL(1, p^ν)`. This is false (`S₄ ≀ S₂` on 16 points, among others). The refutation would need a proof that these groups are primitive and occur as Galois groups. Proved: the order bound and the true case `ν = 1`.
 - **Elliptic and modular equations.** mathlib has no modular equations, division equations of elliptic or abelian functions, or Weil pairing. Units about them prove the group-theoretic core and say so.
 - **Gauss's theorem** (roots of unity by radicals of lower degree) is not proved. Where Galois uses it, the statement is made group-theoretically instead.
-- **Realizing groups as Galois groups.** Counterexamples given by permutation groups (`AΓL(1, 8)`, Klein four-groups, wreath products) are not realized as groups of explicit equations. Every finite group occurs over some field of characteristic zero, but this is not formalized.
+- **Realizing groups as Galois groups.** `TheorieNombresCloseAux1.lean` proves that every transitive group of permutations of finitely many letters is the group of an irreducible equation over a field of characteristic zero (the field of the rational functions of the letters invariant under the group), acting on the roots as on the letters. It is used for `nombres.reciproque`. The other counterexamples given by permutation groups (`AΓL(1, 8)`, Klein four-groups, `AGL(1, p) ≀ C₂` in the fragment on primitive equations) are stated for the groups and are not connected to this construction.

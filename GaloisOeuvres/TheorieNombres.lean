@@ -1745,25 +1745,37 @@ theorem suffisance {K Ω : Type*} [Field K] [CharZero K] [Field Ω] [Algebra K �
 **Lean reading.** Formalized as `ReciproqueGalois p`: an irreducible equation of degree `p^ν`
 (`p^ν ≠ 9, 25`) with primitive group, solvable by radicals, admits a labelling of its roots by the
 imaginaries under which its group consists of substitutions `k ↦ (ak + b)^(p^r)`. **This claim is
-false**: the solvable primitive groups of degree `p^ν` are the subgroups of `AGL(ν, p)` containing
-the translations with irreducible point stabilizer (Jordan), and many are not conjugate into
-`AΓL(1, p^ν)`. Examples: `S₄ ≀ S₂` in product action on `16` points (order `1152 > 16 · 15 · 4`);
-`3³ ⋊ (C₂ ≀ S₃)` on `27` points (order `1296 ∤ 2106`); `7² ⋊ (C₆ ≀ C₂)` on `49` points (order
-`3528 ∤ 4704`). Every finite permutation group is the group of some equation over a field of
-characteristic `0`, with the given action on the roots (take the fixed field of the group acting on
-a rational function field and the equation `∏ (x - x_k)`), so these groups give counterexample
-equations. The exceptions `9` and `25` are genuine (e.g. `AGL(2, 3)`), but there are infinitely many
-others; for `ν = 1` the claim is Galois's theorem on equations of prime degree (Mémoire,
-Prop. VII–VIII). Proved here: under the claim, the order of the group divides `p^ν (p^ν - 1) ν`
-(`card_gal_dvd`, `reciproque_borne`), the bound that the degree-`16` example violates
-(`ordre_seize`); and the case `ν = 1` of the claim, which is true (`reciproque_premier`): its group
-core (`affine_of_prime_card`) labels the `p` objects by `C^k x₀`, `C` a generator of the
+false, for every prime `p`** (`not_reciproqueGalois`, in `TheorieNombresClose.lean`). Under the
+claim, the order of the group divides the number `p^ν (p^ν - 1) ν` of Galois's substitutions
+(`card_gal_dvd`, `reciproque_borne`). For the field `F` with `p²` elements, the group
+`AGL(1, p²) ≀ C₂` of the substitutions `(k₁, k₂) ↦ (a k₁ + n₁, b k₂ + n₂)` and
+`(k₁, k₂) ↦ (a k₂ + n₁, b k₁ + n₂)` (`a, b ≠ 0`) of the `p⁴` points of `F × F` is primitive and
+solvable (`Couronne.couronne_primitif`, `Couronne.couronne_soluble`, in
+`TheorieNombresCloseAux2.lean`), and its order, a multiple of `2 (p² - 1)²`
+(`Couronne.two_mul_dvd_card`), does not divide `p⁴ (p⁴ - 1) · 4` (`Couronne.arith`). It is the
+group of an equation: every transitive group `Γ` of permutations of finitely many letters `x_k`
+acts on the field of rational functions of the letters, and the letters are the roots of an
+irreducible equation over the field of the functions invariant under `Γ` (the minimal polynomial
+of one letter), whose group is `Γ` acting on the letters (`Realisation.equation`,
+`Realisation.galActionHom_racine`, `Realisation.primitif`, `Realisation.soluble`, in
+`TheorieNombresCloseAux1.lean`). So degree `p⁴` is an exception for every `p`, and the exceptions
+are not only `9` and `25`. (For `p = 2`, the solvable primitive group `S₄ ≀ S₂` of degree `16`
+also violates the bound: its order `1152` does not divide `16 · 15 · 4`, `ordre_seize`.) The
+exceptions `9` and `25` are genuine (e.g. `AGL(2, 3)`). **What is true** (Galois's idea as
+completed by Jordan), `reciproque_corrigee` in `TheorieNombresClose.lean`: under the same
+hypotheses, without exceptional degrees, the roots can be labelled by the imaginaries so that the
+group consists of *linear* substitutions `k ↦ A k + b`, `A` an invertible linear map of the
+`ℤ/p`-vector space of the imaginaries (`AGL`), and contains all the translations `k ↦ k + b`;
+Galois's substitutions are of this kind (`AGammaL_le_AGL`), and the degree is necessarily of the
+form `p^ν` (`reciproque_corrigee_degre`). This is a necessary condition only, not a criterion; it
+does not state the rest of Jordan's description, that the stabilizer of a root acts irreducibly on
+the `ℤ/p`-vector space of the imaginaries. For `ν = 1` the printed claim itself is true: it is
+Galois's theorem on equations of prime degree (Mémoire, Prop. VII–VIII), `reciproque_premier`. Its
+group core (`affine_of_prime_card`) labels the `p` objects by `C^k x₀`, `C` a generator of the
 regular normal subgroup of order `p` (the last nontrivial term of the derived series), and
-conjugation by `g` sends `C` to `C^a`, so `g` acts by `k ↦ a k + b`. Not proved: the realization of these groups by explicit equations and the
-primitivity of the examples, which need machinery mathlib lacks, so the negation of
-`ReciproqueGalois` is not formalized.
+conjugation by `g` sends `C` to `C^a`, so `g` acts by `k ↦ a k + b`.
 
-**Status.** stated (open here)
+**Status.** proved (corrected)
 -/
 
 /-- If the group of a labelled equation of degree `p^ν` consists of Galois's substitutions, its
@@ -1781,8 +1793,9 @@ theorem card_gal_dvd {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω] (f : K[X
 
 /-- **Galois's converse claim**, read literally: a primitive equation of degree `p^ν`
 (`p^ν ≠ 9, 25`) that is solvable by radicals has its roots labelled by the imaginaries `k` so that
-its group consists of substitutions `x_k ↦ x_{(ak+b)^(p^r)}`. This is **false** in general (see
-the unit `nombres.reciproque`); it is stated here, not proved. -/
+its group consists of substitutions `x_k ↦ x_{(ak+b)^(p^r)}`. This is **false** for every prime:
+it is refuted in `TheorieNombresClose.lean` (`not_reciproqueGalois`; see the unit
+`nombres.reciproque`). -/
 def ReciproqueGalois (ℓ : ℕ) [Fact ℓ.Prime] : Prop :=
   ∀ (K Ω : Type) [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] (f : K[X])
     [Fact ((f.map (algebraMap K Ω)).Splits)] (ν : ℕ), ν ≠ 0 → ℓ ^ ν ≠ 9 → ℓ ^ ν ≠ 25 →
@@ -2058,7 +2071,8 @@ theorem degre_primitive {K Ω : Type*} [Field K] [CharZero K] [Field Ω] [Algebr
 (`nombres.suffisance`) and of the converse (`nombres.reciproque`), and the "fonction des racines"
 is a function whose formal stabilizer is the group of substitutions, so that its value is rational
 exactly when the group of the equation lies in that group (`hypothese_iff`, `formes_differentes`).
-Since the converse is false in general (it holds for `ν = 1`, `reciproque_premier`), the
+Since the converse is false in general (`not_reciproqueGalois`, in `TheorieNombresClose.lean`;
+it holds for `ν = 1`, `reciproque_premier`), the
 announced characters of solvability are correct only for `ν = 1` and the exceptional degrees are
 not just `9` and `25`. The computational part ("calculs … possibles en théorie", a resolvent and
 the search for its rational roots) is procedural. No further Lean statement.

@@ -1377,7 +1377,8 @@ and 11, the stabilizers of Galois's pairings of the letter (`∞ ↔ 0, 1 ↔ 3,
 `p = 7`; `∞ ↔ 0, 1 ↔ 2, 3 ↔ 6, 4 ↔ 8, 5 ↔ 10, 9 ↔ 7` for `p = 11`, correcting a misprint of the
 letter, see `lettre.abaissement_5_7_11`). The corrected statement, that the reduction is possible
 exactly for `p = 5, 7, 11`, is the letter's claim: its existence half is proved here and in the
-letter, its impossibility half (`p > 11`) is `lettre.impossible_au_dela` (stated, open here). The
+letter, its impossibility half (`p > 11`) is `lettre.impossible_au_dela` (proved in
+`LettreChevalierClose.lean`, `abaissement_impossible`). The
 correction depends on the reading: if the group of the "general" modular equation is taken to be
 `PGL(2, p)` (no square root adjoined), then `PGL(2, 7)` has no subgroup of index 7, and the
 announcement's claim may well be right as stated; that reading is not formalized. Galois himself,

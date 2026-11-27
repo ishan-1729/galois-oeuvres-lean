@@ -5,10 +5,9 @@ Do not edit by hand.
 
 | Status | Units |
 |---|---|
-| proved | 204 |
+| proved | 206 |
 | remark | 13 |
 | definition | 10 |
-| stated | 2 |
 
 | Unit | Page | Galois (opening words) | Status | Lean declarations |
 |---|---|---|---|---|
@@ -95,7 +94,7 @@ Do not edit by hand.
 | [`nombres.substitutions`](../GaloisOeuvres/TheorieNombres.lean) | 21 | Soit une équation algébrique $fx = 0$, de degré $p^{\nu}$; supposons que … | proved | `frob_pow_apply`, `AGammaL`, `subst`, `subst_apply`, `mem_AGammaL_iff`, `card_AGammaL`, `nombre_substitutions`, `formes_differentes` |
 | [`nombres.caracteres`](../GaloisOeuvres/TheorieNombres.lean) | 22 | Le théorème général que je viens d'énoncer précise et développe les conditions … | remark | — |
 | [`nombres.degre_primitive`](../GaloisOeuvres/TheorieNombres.lean) | 22 | D'ailleurs, il n'y a que les équations d'un pareil degré $p^{\nu}$ qui … | proved | `card_premier_puissance`, `degre_primitive` |
-| [`nombres.reciproque`](../GaloisOeuvres/TheorieNombres.lean) | 22 | Cette remarque aurait peu d'importance si je n'étais parvenu à démontrer que, … | stated (open here) | `card_gal_dvd`, `ReciproqueGalois`, `reciproque_borne`, `ordre_seize`, `affine_of_prime_card`, `reciproque_premier` |
+| [`nombres.reciproque`](../GaloisOeuvres/TheorieNombres.lean) | 22 | Cette remarque aurait peu d'importance si je n'étais parvenu à démontrer que, … | proved (corrected) | `card_gal_dvd`, `ReciproqueGalois`, `reciproque_borne`, `ordre_seize`, `affine_of_prime_card`, `reciproque_premier` |
 | [`nombres.suffisance`](../GaloisOeuvres/TheorieNombres.lean) | 22 | Admettons maintenant que l'équation proposée $fx = 0$ soit telle que toute … | proved (reading) | `trois_formes`, `diff_formula`, `lin_eq`, `degFrob`, `degFrob_spec`, `partFrob`, `affine_of_ker`, `partLin`, `isSolvable_AGammaL`, `groupeIndice`, `groupeIndice_injective`, `hypothese_iff`, `suffisance` |
 | [`nombres.cas_nu_un`](../GaloisOeuvres/TheorieNombres.lean) | 23 | Il est à remarquer que, dans le cas où $\nu = 1$, … | proved | `cas_nu_un` |
 | [`nombres.resolvante`](../GaloisOeuvres/TheorieNombres.lean) | 23 | La fonction qui, dans le cas des équations solubles par radicaux, doit … | proved (reading) | `resolvante` |
@@ -120,7 +119,7 @@ Do not edit by hand.
 | [`lettre.cinq_seulement`](../GaloisOeuvres/LettreChevalier.lean) | 29 | Mais cette simplification ne peut avoir lieu que pour $p = 5$. | proved | `zmod2_neg_one`, `zmod3_neg_one`, `cinq_seulement`, `cinq_seulement_atteint` |
 | [`lettre.conjointe_carre`](../GaloisOeuvres/LettreChevalier.lean) | 29 | Donc si $M$ est la lettre conjointe de $1$, la lettre conjointe … | proved | `conjointe_carre` |
 | [`lettre.forme_substitutions`](../GaloisOeuvres/LettreChevalier.lean) | 29 | Ce groupe a ses substitutions de la forme \[ x_{k}, \quad x_{a\efrac{k … | proved | `substGalois`, `substInv`, `substGaloisT`, `substInvT`, `substGalois_eq`, `substInv_eq`, `substT`, `condT`, `matT`, `stabilizer_iff_of_table`, `substitutions_of_table`, `inv7`, `sqi7`, `cj7`, `substitutions_sept`, `inv11`, `sqi11`, `cj11`, `substitutions_onze` |
-| [`lettre.impossible_au_dela`](../GaloisOeuvres/LettreChevalier.lean) | 29 | En toute rigueur, cette équation n'est pas possible dans les cas plus … | stated (open here) | `AbaissementImpossible` |
+| [`lettre.impossible_au_dela`](../GaloisOeuvres/LettreChevalier.lean) | 29 | En toute rigueur, cette équation n'est pas possible dans les cas plus … | proved | `AbaissementImpossible` |
 | [`lettre.somme_elliptique`](../GaloisOeuvres/LettreChevalier.lean) | 29 | Le troisième Mémoire concerne les intégrales. On sait qu'une somme de termes … | remark | — |
 | [`lettre.stabilisateur`](../GaloisOeuvres/LettreChevalier.lean) | 29 | Soient $0$ et $\infty$ deux lettres conjointes dans l'un de ces groupes. … | proved | `stabilisateur` |
 | [`lettre.periodes_paires`](../GaloisOeuvres/LettreChevalier.lean) | 30 | On traite à la fois toutes les intégrales dont la différentielle est … | remark | — |
